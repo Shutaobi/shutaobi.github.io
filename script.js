@@ -1,5 +1,37 @@
-// The page remains usable without JavaScript; native audio controls are the fallback.
+// The page remains usable without JavaScript; native audio and details controls are the fallback.
 (() => {
+  const abstracts = document.querySelectorAll('.paper-abstract');
+  if (abstracts.length > 0) {
+    document.documentElement.classList.add('js-abstracts');
+    abstracts.forEach((details) => {
+      const resources = details.parentElement?.querySelector('.paper-resources');
+      if (!resources) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'pdf-link abstract-toggle';
+      if (details.id) button.setAttribute('aria-controls', details.id);
+      const label = document.createElement('span');
+      label.className = 'abstract-label';
+      label.textContent = 'Abstract';
+      const sign = document.createElement('span');
+      sign.className = 'file-type';
+      sign.setAttribute('aria-hidden', 'true');
+      button.append(label, sign);
+      const sync = () => {
+        const open = details.open;
+        button.setAttribute('aria-expanded', String(open));
+        sign.textContent = open ? '−' : '+';
+      };
+      button.addEventListener('click', () => {
+        details.open = !details.open;
+        sync();
+      });
+      details.addEventListener('toggle', sync);
+      sync();
+      resources.appendChild(button);
+    });
+  }
+
   const audio = document.getElementById('winter-audio');
   const controls = document.getElementById('music-controls');
   const toggle = document.getElementById('music-toggle');
@@ -11,6 +43,13 @@
   const duration = document.getElementById('music-duration');
   if (!audio || !controls) return;
 
+  const setFill = (input) => {
+    const min = Number(input.min) || 0;
+    const max = Number(input.max) || 100;
+    const val = Number(input.value) || 0;
+    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    input.style.setProperty('--fill', `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`);
+  };
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds)) return '—:—';
     return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
@@ -23,6 +62,9 @@
       progress.max = audio.duration;
       progress.value = audio.currentTime;
       progress.setAttribute('aria-valuetext', `${formatTime(audio.currentTime)} of ${formatTime(audio.duration)}`);
+      setFill(progress);
+    } else {
+      progress.style.setProperty('--fill', '0%');
     }
   };
   const updatePlayback = () => {
@@ -36,7 +78,8 @@
     mute.setAttribute('aria-pressed', String(silent));
     mute.setAttribute('aria-label', silent ? 'Unmute music' : 'Mute music');
     mute.classList.toggle('is-muted', silent);
-    volume.value = audio.volume;
+    volume.value = silent ? 0 : audio.volume;
+    setFill(volume);
   };
   const reportError = () => {
     state.textContent = 'Audio unavailable';
@@ -69,6 +112,7 @@
   volume.addEventListener('input', () => {
     audio.volume = Number(volume.value);
     audio.muted = audio.volume === 0;
+    setFill(volume);
   });
   progress.addEventListener('input', () => {
     if (Number.isFinite(audio.duration)) audio.currentTime = Number(progress.value);

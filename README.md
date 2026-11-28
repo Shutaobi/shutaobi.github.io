@@ -7,9 +7,9 @@ A responsive academic website with an editorial layout, built with plain HTML, C
 ```text
 index.html       All content and navigation
 styles.css       Typography, layout, mobile, and print styles
-script.js        Music controls (playback starts only with the Play button)
+script.js        Music controls and progressive-enhancement abstract toggles
 assets/          Snowfield background, decorative snowflake SVG, and MP3 audio
-assets/fonts/    Self-hosted Source Serif 4 variable font and its license
+assets/fonts/    Self-hosted Source Serif 4 (Roman/Italic), 3-kanji Shippori Mincho subset, and OFL licenses
 thesis/          Locally hosted paper PDFs and computational code ZIP archives
 code/geometric_realization/  Curated computational source and its own README
 Shutao_Bi_CV.tex  Editable CV source (automatically compiled on GitHub)
@@ -41,7 +41,7 @@ The color, typeface, and layout settings are in `styles.css`. Media queries adap
 
 The page uses one paper-white reading surface, mist-blue accents, a running masthead, an opening author/research grid, numbered manuscript entries, and a listening note in the page margin. There are no translucent cards, rounded content containers, shadows, or animations. Manuscript titles have the strongest hierarchy after the author's name; dates, authors and resource links use separate typographic levels.
 
-Source Serif 4 is self-hosted at `assets/fonts/SourceSerif4-Roman.woff2`, with `font-display: swap` and local serif fallbacks. It was obtained from [Adobe's official Source Serif repository](https://github.com/adobe-fonts/source-serif/tree/release/WOFF2/VAR). Its SIL Open Font License is included at `assets/fonts/SourceSerif4-LICENSE.txt`. Interface labels use system sans-serif fonts. No font service is contacted when visiting the site.
+Source Serif 4 is self-hosted at `assets/fonts/SourceSerif4-Roman.woff2` and `assets/fonts/SourceSerif4-Italic.woff2`, with `font-display: swap` and local serif fallbacks; its SIL Open Font License is included at `assets/fonts/SourceSerif4-LICENSE.txt`. The three-character Japanese title (`恋色空`) uses a 1.5 KB subset of Shippori Mincho at `assets/fonts/ShipporiMincho-KoiiroSora.woff2` (`assets/fonts/ShipporiMincho-LICENSE.txt`). Interface labels use system sans-serif fonts. No font service is contacted when visiting the site.
 
 ## Winter theme and music
 
